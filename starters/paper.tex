@@ -1,0 +1,51 @@
+\documentclass[10pt,twocolumn]{article}
+\usepackage{academic-math}
+
+% Title and Authors
+\title{\textbf{\LARGE Towards Formal Verification of Cryptographic State Machines}}
+\author{
+    \textbf{Mohab Ibrahim} \\
+    Faculty of Computer & Information Sciences \\
+    \texttt{mohab@example.edu}
+}
+\date{\today}
+\metaname{Towards Formal Verification of Cryptographic State Machines}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Cryptographic implementations frequently suffer from side-channel leakages and subtle state-desynchronization faults. In this paper, we present a unified framework leveraging Hoare logic and SMT solvers to formally verify stream cipher permutations and loop invariants.
+\end{abstract}
+
+\section{Introduction}
+Modern secure communication protocols rely heavily on stream ciphers and authenticated encryption primitives. Verifying their state transitions requires rigorous mathematical models.
+
+\dfn{State Transition Invariant}{
+    Let $\sigma = (S, i, j)$ denote the internal state of the generator. An invariant $\mathcal{I}(\sigma)$ is inductive if:
+    $$\mathcal{I}(\sigma_0) \land \forall k. \; \mathcal{I}(\sigma_k) \implies \mathcal{I}(\sigma_{k+1})$$
+}
+
+\section{Formal Proofs}
+
+\thm{Preservation of Bijectivity}{
+    Let $S_k: \mathbb{Z}_N \to \mathbb{Z}_N$ be a bijective permutation at step $k$. Then for any pair of indices $(i, j)$, the transposition $\tau_{i,j}$ yields a bijective permutation:
+    $$S_{k+1} = \tau_{i,j} \circ S_k$$
+}
+
+\pf{Direct Proof}{
+    Since every transposition $\tau_{i,j}$ is an element of the symmetric group $\mathcal{S}_N$, and $\mathcal{S}_N$ is closed under function composition, $S_{k+1} \in \mathcal{S}_N$.
+}
+
+\begin{consoleblock}
+$ z3 -smt2 verification_model.smt2
+sat
+verification time: 0.042s
+\end{consoleblock}
+
+\section{Conclusion}
+The proposed approach eliminates off-by-one boundary leaks in PRGA rounds.
+
+\end{document}
+

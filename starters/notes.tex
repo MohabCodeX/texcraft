@@ -1,0 +1,56 @@
+\documentclass[11pt]{report}
+\usepackage{academic-math}
+
+% --- Document Metadata ---
+\title{\Huge{Advanced Cryptography \& Security}\\[0.5em] \LARGE{Graduate Lecture Notes}}
+\author{\huge{Mohab Ibrahim}}
+\date{\today}
+\metaname{Advanced Cryptography Lecture Notes}
+
+\begin{document}
+
+\maketitle
+\newpage
+
+\pdfbookmark[section]{\contentsname}{toc}
+\tableofcontents
+\pagebreak
+
+\chapter{Stream Ciphers and State Generators}
+
+\section{Core Concepts \& Definitions}
+
+\dfn{Stream Cipher (التشفير الانسيابي)}{
+    A symmetric-key cryptographic primitive where plaintext digits are combined with a pseudorandom cipher digit stream (keystream), typically by an exclusive-or ($\oplus$) operation:
+    $$C_r = P_r \oplus z_r$$
+}
+
+\mlemma{XOR Self-Inversion}{
+    For any bitwise vectors $P, z \in \{0, 1\}^n$:
+    $$(P \oplus z) \oplus z = P$$
+    This guarantees that the encryption and decryption procedures are identical.
+}
+
+\section{RC4 Architecture & Trace Analysis}
+
+\begin{codeblock}{Python}
+def ksa(key, n=8):
+    S = list(range(n))
+    j = 0
+    for i in range(n):
+        j = (j + S[i] + key[i % len(key)]) % n
+        S[i], S[j] = S[j], S[i]
+    return S
+\end{codeblock}
+
+\ex{State Vector Permutation}{
+    For $N=8$, initially $S = [0, 1, 2, 3, 4, 5, 6, 7]$.
+    Every step of KSA preserves the invariant that $S$ is a bijective permutation of $\mathbb{Z}_8$.
+}
+
+\nt{
+    Never reuse a keystream under the same key. A Two-Time Pad attack reveals $P_1 \oplus P_2 = C_1 \oplus C_2$.
+}
+
+\end{document}
+

@@ -1,0 +1,48 @@
+\documentclass[11pt]{report}
+\usepackage{academic-math}
+
+% --- Document Metadata ---
+\title{\Huge{Course Title: Advanced Computer Science}\\[0.4em] \Large{Problem Set 01: Complexity \& Cryptography}}
+\author{\huge{Mohab Ibrahim}}
+\date{\today}
+\metaname{Problem Set 01 - Mohab Ibrahim}
+
+\begin{document}
+
+\maketitle
+\newpage
+
+\section*{Problem 1: Stream Cipher Periodicity}
+
+\qs{Keystream Periodicity}{
+    Let $S$ be a state space of size $N$ for an internal stream generator.
+    Prove that any deterministic finite-state generator with $|S| < \infty$ must eventually become periodic.
+}
+
+\begin{sol}
+Since the internal state transitions are governed by a deterministic mapping $f: S \to S$, by the Pigeonhole Principle, after at most $|S| + 1$ iterations, some state $s_k$ must repeat:
+$$s_i = s_j \quad \text{for some } 0 \le i < j \le |S|$$
+Hence, the keystream enters a repeating cycle with period $T \le |S|$.
+\end{sol}
+
+\section*{Problem 2: Fermat's Little Theorem}
+
+\thm{Fermat's Little Theorem}{
+    If $p$ is a prime number and $a$ is an integer such that $\gcd(a, p) = 1$, then:
+    $$a^{p-1} \equiv 1 \pmod p$$
+}
+
+\pf{Proof using Group Theory}{
+    Consider the multiplicative group of units $\mathbb{Z}_p^* = \{1, 2, \dots, p-1\}$.
+    The order of the group is $|\mathbb{Z}_p^*| = p-1$.
+    By Lagrange's Theorem, the order of any element $a \in \mathbb{Z}_p^*$ divides the group order.
+    Therefore:
+    $$a^{p-1} = a^{k \cdot \text{ord}(a)} = (a^{\text{ord}(a)})^k \equiv 1^k \equiv 1 \pmod p$$
+}
+
+\rmk{Practical Utility}{
+    This identity forms the algebraic foundation of RSA key generation and Miller-Rabin primality testing.
+}
+
+\end{document}
+
