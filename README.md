@@ -4,31 +4,29 @@
 
 # texcraft
 
-Personal collection of LaTeX templates, style packages, and helper scripts for lecture notes, problem sets, and papers on Windows with MiKTeX.
+Personal collection of LaTeX templates, style packages, and helper scripts for lecture notes, problem sets, and papers.
 
 ## What is inside
 
 Each directory separates reusable packages from starter files and upstream archives:
 
-- **texmf/tex/latex**: TDS-compliant packages (`cmt`, `academic-math`, `bmc`, `cookie-beamer`) registered globally with MiKTeX
+- **texmf/tex/latex**: TDS-compliant packages (`cmt`, `academic-math`, `bmc`, `cookie-beamer`)
 - **starters**: minimal `.tex` starting points (`notes`, `pset`, `paper`, `cmt-report`, `skeleton`)
-- **bin**: global `newtex` and `buildtex` scripts (`ps1` and `cmd` wrappers)
+- **bin**: helper scripts (`newtex` and `buildtex`) for Windows PowerShell
 - **collections**: upstream template bundles (`SeniorMars`, `BMC-docs`, `Soham`)
 - **docs**: writing protocols and KaTeX/LaTeX macro notes
 
-## Set up global access on Windows
+## Set up global package access
 
-Registering `texmf` once lets `pdflatex`, `lualatex`, and `xelatex` resolve `\usepackage{cmt}`, `\usepackage{academic-math}`, `\documentclass{bmc}`, and `\usetheme{cookie}` from any working directory without copying style files.
+Registering `texmf` lets `pdflatex`, `lualatex`, and `xelatex` resolve `\usepackage{cmt}`, `\usepackage{academic-math}`, `\documentclass{bmc}`, and `\usetheme{cookie}` from any directory without copying style files.
 
-1. Clone this repository and open PowerShell in its root folder.
-2. Register the local `texmf` tree with MiKTeX and rebuild its filename database:
+- **Linux / macOS (TeX Live):** symlink `texmf/tex/latex` into `$(kpsewhich -var-value=TEXMFHOME)/tex/latex/` and run `mktexlsr`.
+- **Windows (MiKTeX):** run from the repository root, then add `$PWD\bin` to your User `PATH`:
 
 ```powershell
 initexmf --register-root="$PWD\texmf"
 initexmf --update-fndb
 ```
-
-3. Add `$PWD\bin` to your User `PATH`, then open a new terminal window.
 
 ## Create and build documents
 
