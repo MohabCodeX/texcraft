@@ -4,7 +4,7 @@
 
 # texcraft
 
-A single source of truth for custom `.sty`/`.cls` packages, starter `.tex` files, and two PowerShell commands that let you create and compile documents from any folder on Windows with MiKTeX.
+Personal collection of LaTeX templates, style packages, and helper scripts for lecture notes, problem sets, and papers on Windows with MiKTeX.
 
 ## What is inside
 
